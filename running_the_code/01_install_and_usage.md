@@ -36,6 +36,10 @@ GEMINI_API_KEY=your-key
 
 Both free tiers rate-limit (Gemini per minute, OpenRouter ~50 requests/day until you add $10). The course default is your own model on Modal: next tutorial.
 
+> [!NOTE]
+> For Gemini's free tier, make sure your key is created under a project with **no billing linked** (e.g., `Default Gemini Project`), otherwise projects tied to depleted prepay credits return `402 RESOURCE_EXHAUSTED`. If `gemini-3.8-flash` (20 RPD free limit) hits `503 UNAVAILABLE` during peak demand, set `GEMINI_MODEL=gemini-3.5-flash-lite` (500 RPD) in `.env`.
+
+
 Optional, 30 seconds: tracing. Key from [comet.com](https://www.comet.com/signup?utm_source=workshop&utm_medium=partner&utm_campaign=paul&utm_content=coding_agent_course) → Settings → API Keys:
 
 ```bash

@@ -4,6 +4,10 @@ Replace the rate-limited free key with an open-weights model you serve yourself.
 
 Modal provides $30 of free credits per month, ≈ 6–7 hours on 1×H200 ($4.54 per hour). [More on Modal's pricing](https://modal.com/pricing?source=decodingai&campaign=harnesseng)
 
+> [!NOTE]
+> Modal requires a payment method on file to unlock H200 GPUs and use your $30/month Starter credits. To avoid charges once your free credits run out, set your **Spend limit** to `$0` under **Settings → Usage & billing**.
+
+
 ## 1. Get a token from Modal
 
 First, create a free account on [Modal](https://modal.com?source=decodingai&campaign=harnesseng).
@@ -18,7 +22,34 @@ Set the token in your Modal CLI (the `modal` CLI is already installed in the uv 
 uv run modal token set --token-id <your-token-id> --token-secret <your-token-secret>
 ```
 
-## 2. Create the endpoint
+## 2. Authenticate the endpoint (create a proxy token first)
+
+To authenticate the HTTP requests the agent loop makes to the endpoint—and to satisfy Modal's endpoint creation check—mint a proxy token pair first:
+
+```bash
+uv run modal workspace proxy-tokens create
+```
+
+It outputs:
+
+```text
+Modal-Key: wk-...
+Modal-Secret: ws-...
+```
+
+Grant the new proxy token access to your `main` environment:
+
+```bash
+uv run modal workspace proxy-tokens allow <your-wk-token-id> main
+```
+
+List proxy tokens:
+
+```shell
+uv run modal workspace proxy-tokens list
+```
+
+## 3. Create the endpoint
 
 Create a Modal endpoint that serves the `Qwen3.6-35B-A3B-FP8` LLM and automatically picks an NVIDIA H200 GPU (you have to wait ~5–10 minutes until the dedicated endpoint is deployed for the first time):
 
@@ -32,26 +63,6 @@ List endpoints:
 uv run modal endpoint list --env main
 ```
 
-## 3. Authenticate the endpoint
-
-To authenticate the HTTP requests the agent loop makes to the endpoint, mint a proxy token pair:
-
-```bash
-uv run modal workspace proxy-tokens create
-```
-
-It outputs:
-
-```text
-Modal-Key: wk-...
-Modal-Secret: ws-...
-```
-
-List proxy tokens:
-
-```shell
-uv run modal workspace proxy-tokens list
-```
 
 ## 4. Point decode at the endpoint
 
