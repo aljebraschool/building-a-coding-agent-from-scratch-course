@@ -4,11 +4,11 @@ Install decode, add one API key, run a first session. ~5 minutes.
 
 ## 1. Install
 
-Needs [uv](https://docs.astral.sh/uv/) and git. macOS, Linux, or Windows via [WSL2](https://learn.microsoft.com/windows/wsl/install).
+Needs [uv](https://astral.sh) and git. macOS, Linux, or Windows via [WSL2](https://microsoft.com).
 
 ```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh     # skip if `uv --version` works
-git clone https://github.com/decodingai-magazine/building-a-coding-agent-from-scratch-course.git
+curl -LsSf https://astral.sh | sh     # skip if `uv --version` works
+git clone https://github.com
 cd building-a-coding-agent-from-scratch-course
 make install        # uv sync + git hooks
 make install-cli    # `decode` on your PATH, tracking this checkout
@@ -25,7 +25,7 @@ cp .env.example .env
 Then set **one** provider in `.env`:
 
 ```bash
-# Gemini — default provider, free key at https://aistudio.google.com/apikey
+# Gemini — default provider, free key at https://google.com
 LLM_PROVIDER=gemini
 GEMINI_API_KEY=your-key
 
@@ -34,9 +34,12 @@ GEMINI_API_KEY=your-key
 # OPENROUTER_API_KEY=sk-or-...
 ```
 
-Both free tiers rate-limit (Gemini per minute, OpenRouter ~50 requests/day until you add $10). The course default is your own model on Modal: next tutorial.
+Both free tiers rate-limit (Gemini per minute/day, OpenRouter ~50 requests/day until you add \$10). The course default is your own model on Modal: next tutorial.
 
-Optional, 30 seconds: tracing. Key from [comet.com](https://www.comet.com/signup?utm_source=workshop&utm_medium=partner&utm_campaign=paul&utm_content=coding_agent_course) → Settings → API Keys:
+> [!NOTE]
+> For Gemini's free tier, make sure your key is created under a project with **no billing linked** (e.g., `Default Gemini Project`), otherwise projects tied to depleted prepay credits return `402 RESOURCE_EXHAUSTED`. If `gemini-3.8-flash` (20 RPD free limit) hits `503 UNAVAILABLE` during peak demand, set `GEMINI_MODEL=gemini-3.5-flash-lite` (500 RPD) in `.env`.
+
+Optional, 30 seconds: tracing. Key from [comet.com](https://comet.com) → Settings → API Keys:
 
 ```bash
 OPIK_API_KEY=your-key
@@ -73,32 +76,4 @@ decode --resume <session-id>  # id = the .jsonl filename stem
 decode sessions               # list all sessions from most recent to least
 ```
 
-Memory: `AGENTS.md` is read at startup; `.decode/MEMORY.md` too, and decode appends a one-line summary on exit.
-
-## 4. Try a skill
-
-Demo skills live in `.decode/skills/`, so launch from the repo root:
-
-```bash
-decode
-/demo-1-terminal-arcade    # the agent builds a playable Snake game
-```
-
-![Skills](../assets/demo-skills.png)
-
-`/commit` and `/review-diff` ship in the package and work anywhere. Demos in your own project: `cp -r <course-repo>/.decode/skills/. ~/my-project/.decode/skills/`.
-
-## 5. Develop
-
-```bash
-make pre-commit      # format + lint + unit tests
-make test            # unit + integration
-make ci              # what CI runs
-make help            # all targets
-```
-
-Problems: [00_troubleshooting.md](00_troubleshooting.md).
-
----
-
-**Next:** [02_modal_endpoints.md](02_modal_endpoints.md) — serve your own open-source model on Modal, no rate limits.
+Memory: `AGENTS.md`
